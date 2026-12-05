@@ -1,13 +1,14 @@
 {
   pkgs,
-  pkgsUnstable,
   config,
   lib,
   ...
-}: let
+}:
+let
   terraformAutoformat = config.os76NvfCfg.terraformAutoformat;
   yamlAutoformat = config.os76NvfCfg.yamlAutoformat;
-in {
+in
+{
   vim = {
     dashboard.startify = {
       customFooter = [
@@ -15,12 +16,7 @@ in {
       ];
     };
 
-    extraPlugins = import ./extra-plugins.nix {inherit pkgs;};
-
-    # spellcheck = {
-    #   enable = lib.mkForce true;
-    #   programmingWordlist.enable = true;
-    # };
+    extraPlugins = import ./extra-plugins.nix { inherit pkgs; };
 
     autocomplete = {
       nvim-cmp.enable = lib.mkForce false;
@@ -29,7 +25,13 @@ in {
         friendly-snippets.enable = true;
         setupOpts = {
           sources = {
-            default = ["lsp" "path" "snippets" "buffer" "ripgrep"];
+            default = [
+              "lsp"
+              "path"
+              "snippets"
+              "buffer"
+              "ripgrep"
+            ];
           };
 
           cmdline = {
@@ -37,7 +39,11 @@ in {
               preset = "default";
             };
             completion = {
-              list = {selection = {preselect = false;};};
+              list = {
+                selection = {
+                  preselect = false;
+                };
+              };
               menu = {
                 auto_show = lib.generators.mkLuaInline ''
                   function(ctx)
@@ -45,7 +51,9 @@ in {
                   end
                 '';
               };
-              ghost_text = {enabled = true;};
+              ghost_text = {
+                enabled = true;
+              };
             };
           };
           signature.enabled = true;
@@ -59,9 +67,8 @@ in {
     };
 
     telescope.enable = true;
-    # Disabled: codewindow requires nvim-treesitter.ts_utils (removed in treesitter main).
-    # Re-enable when https://github.com/gorbit99/codewindow.nvim/pull/86 merges.
-    minimap.codewindow.enable = false;
+    # Note: minimap.codewindow was dropped in nvf 26.12 until upstream supports
+    # nvim-treesitter main (https://github.com/gorbit99/codewindow.nvim/pull/86).
 
     utility = {
       outline = {
@@ -86,8 +93,11 @@ in {
       {
         desc = "disable Terraform autoformat";
         enable = !terraformAutoformat;
-        event = ["FileType"];
-        pattern = ["terraform" "terraform-vars"];
+        event = [ "FileType" ];
+        pattern = [
+          "terraform"
+          "terraform-vars"
+        ];
         callback = lib.generators.mkLuaInline ''
           function()
             -- print("Terraform: autoformat disabled")
@@ -99,8 +109,11 @@ in {
       {
         desc = "disable Yaml autoformat";
         enable = !yamlAutoformat;
-        event = ["FileType"];
-        pattern = ["yaml" "helm"];
+        event = [ "FileType" ];
+        pattern = [
+          "yaml"
+          "helm"
+        ];
         callback = lib.generators.mkLuaInline ''
           function()
             print("Yaml autoformat disabled")
@@ -134,7 +147,7 @@ in {
         enable = true;
         format = {
           enable = false; # WARN using multiple Conform formatters instead
-          type = ["gofumpt"];
+          type = [ "gofumpt" ];
         };
         treesitter.enable = true;
         lsp.enable = true;
@@ -144,7 +157,7 @@ in {
         enable = true;
         format = {
           enable = true;
-          type = ["ruff"];
+          type = [ "ruff" ];
         };
         treesitter.enable = true;
         lsp = {
@@ -160,14 +173,13 @@ in {
         };
         format = {
           enable = true;
-          type = ["opentofu"];
+          type = [ "opentofu" ];
         };
       };
     };
 
     lsp = import ./lsp.nix {
       inherit pkgs;
-      inherit pkgsUnstable;
       inherit lib;
       inherit config;
     };

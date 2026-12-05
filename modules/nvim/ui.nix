@@ -12,9 +12,9 @@
       presets = {
         # -- you can enable a preset by setting it to true, or a table that will override the preset config
         # -- you can also add custom presets that you can enable/disable with enabled=true
-        bottom_search = false; #-- use a classic bottom cmdline for search
-        command_palette = true; #-- position the cmdline and popupmenu together
-        long_message_to_split = false; #-- long messages will be sent to a split
+        bottom_search = false; # -- use a classic bottom cmdline for search
+        command_palette = true; # -- position the cmdline and popupmenu together
+        long_message_to_split = false; # -- long messages will be sent to a split
         inc_rename = false; # -- enables an input dialog for inc-rename.nvim
       };
 
@@ -41,7 +41,10 @@
           };
           border = {
             style = "rounded";
-            padding = [0 1];
+            padding = [
+              0
+              1
+            ];
           };
           win_options = {
             winhighlight = {
@@ -57,17 +60,16 @@
   colorizer.enable = true;
   modes-nvim.enable = false; # the theme looks terrible with catppuccin
   illuminate.enable = true;
-  breadcrumbs = {
-    enable = true;
-    navbuddy.enable = true;
-  };
   smartcolumn = {
     enable = true;
     setupOpts.custom_colorcolumn = {
       nix = "110";
       ruby = "120";
       java = "130";
-      go = ["90" "130"];
+      go = [
+        "90"
+        "130"
+      ];
     };
   };
   fastaction.enable = false;

@@ -1,10 +1,10 @@
 {
   pkgs,
-  pkgsUnstable,
   lib,
   config,
   ...
-}: {
+}:
+{
   enable = true;
   inlayHints.enable = true;
   lspconfig.enable = true;
@@ -31,9 +31,20 @@
     # didSave path. Real diagnostics come from nvim-lint tofu_validate.
     # https://github.com/opentofu/tofu-ls/blob/main/docs/SETTINGS.md
     tofu-ls = {
-      cmd = lib.mkForce ["${lib.getExe pkgsUnstable.tofu-ls}" "serve"];
-      filetypes = ["terraform" "terraform-vars" "tf" "opentofu"];
-      root_markers = [".terraform" ".git"];
+      cmd = lib.mkForce [
+        "${lib.getExe pkgs.tofu-ls}"
+        "serve"
+      ];
+      filetypes = [
+        "terraform"
+        "terraform-vars"
+        "tf"
+        "opentofu"
+      ];
+      root_markers = [
+        ".terraform"
+        ".git"
+      ];
       init_options = {
         tofu.path = lib.getExe pkgs.opentofu;
         experimentalFeatures.validateOnSave = true;
@@ -44,11 +55,14 @@
     # https://github.com/rcjsuen/dockerfile-language-server
     dockerls = {
       enable = true;
-      cmd = lib.mkForce ["${lib.getExe pkgs.dockerfile-language-server}" "--stdio"];
-      filetypes = ["dockerfile"];
-      rootMarkers = ["Dockerfile"];
+      cmd = lib.mkForce [
+        "${lib.getExe pkgs.dockerfile-language-server}"
+        "--stdio"
+      ];
+      filetypes = [ "dockerfile" ];
+      rootMarkers = [ "Dockerfile" ];
       settings = {
-        "dockerls" = {};
+        "dockerls" = { };
       };
     };
 
@@ -63,7 +77,7 @@
             "helmfile"
           ];
 
-          rootMarkers = ["Chart.yaml"];
+          rootMarkers = [ "Chart.yaml" ];
 
           valuesFiles = {
             mainValuesFile = "values.yaml";
@@ -73,7 +87,7 @@
 
           helmLint = {
             enabled = true;
-            ignoredMessages = {};
+            ignoredMessages = { };
           };
 
           yamlls = {
@@ -176,7 +190,7 @@
 
     golangci_lint_ls = {
       enable = true;
-      cmd = ["${pkgs.golangci-lint-langserver}/bin/golangci-lint-langserver"];
+      cmd = [ "${pkgs.golangci-lint-langserver}/bin/golangci-lint-langserver" ];
       settings = {
         init_options = {
           command = [

@@ -2,7 +2,8 @@
   pkgs,
   lib,
   ...
-}: {
+}:
+{
   vim = {
     dashboard.startify = {
       customFooter = [
@@ -14,8 +15,13 @@
       {
         desc = "Enable Neovim diagnostics";
         enable = true;
-        event = ["FileType"];
-        pattern = ["go" "terraform" "terraform-vars" "python"];
+        event = [ "FileType" ];
+        pattern = [
+          "go"
+          "terraform"
+          "terraform-vars"
+          "python"
+        ];
         callback = lib.generators.mkLuaInline ''
           function()
             -- print("Enable Neovim diagnostics")
@@ -30,11 +36,17 @@
         enable = true;
         # https://github.com/mfussenegger/nvim-lint?tab=readme-ov-file#available-linters
         linters_by_ft = {
-          terraform = ["tflint" "tofu_validate"];
-          terraform-vars = ["tofu_validate"];
-          opentofu = ["tflint" "tofu_validate"];
-          go = ["golangcilint"];
-          python = ["ruff"];
+          terraform = [
+            "tflint"
+            "tofu_validate"
+          ];
+          terraform-vars = [ "tofu_validate" ];
+          opentofu = [
+            "tflint"
+            "tofu_validate"
+          ];
+          go = [ "golangcilint" ];
+          python = [ "ruff" ];
         };
         linters = {
           golangcilint = {
@@ -72,9 +84,9 @@
         };
 
         formatters_by_ft = {
-          yaml = ["yamlfmt"];
-          terraform = ["terraform_fmt"];
-          python = ["ruff_format"];
+          yaml = [ "yamlfmt" ];
+          terraform = [ "terraform_fmt" ];
+          python = [ "ruff_format" ];
         };
       };
     };

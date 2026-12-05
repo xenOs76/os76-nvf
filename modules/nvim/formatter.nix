@@ -2,7 +2,8 @@
   pkgs,
   lib,
   ...
-}: {
+}:
+{
   conform-nvim = {
     enable = true;
     setupOpts = {
@@ -32,12 +33,12 @@
       };
 
       formatters_by_ft = {
-        nix = ["nixfmt"];
-        sh = ["shfmt"];
-        json = ["fixjson"];
+        nix = [ "nixfmt" ];
+        sh = [ "shfmt" ];
+        json = [ "fixjson" ];
         # yaml = ["yamlfmt"]; # minimal only
-        markdown = ["markdownlint-cli2"];
-        nginx = ["nginxfmt"];
+        markdown = [ "markdownlint-cli2" ];
+        nginx = [ "nginxfmt" ];
       };
     };
   };
