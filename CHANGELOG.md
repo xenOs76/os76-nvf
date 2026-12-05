@@ -1,3 +1,24 @@
+# Changelog
+
+## 0.1.0 (2026-12-06)
+
+### Feat
+
+- Update `nixpkgs` input from `nixos-26.05` to `nixos-26.11` and remove `nixpkgsUnstable` (using `pkgs.tofu-ls` directly).
+- Align `nvf` pin to pre-`v26.12` (`36c2bc3`) and update configuration for NVF 26.12 compatibility:
+  - Migrate breadcrumbs from removed `vim.ui.breadcrumbs` to `statusline.lualine.integrations.breadcrumbs.navbuddy`.
+  - Remove dropped `minimap.codewindow` and `treesitter.mappings` options.
+  - Switch Catppuccin style to `macchiato` with `auto_integrations = false`.
+- Add `nixfmt`, `markdownlint-cli2`, and `shellcheck` packages and pre-commit git hooks to `devenv.nix`, along with `.markdownlint-cli2.yaml`.
+
+### Chore
+
+- Format all Nix modules, `flake.nix`, and `devenv.nix` with `nixfmt` (RFC 166).
+
+### Docs
+
+- Add `AGENTS.md`, repository context, and Open Knowledge Format (OKF) architecture and decision documentation under `docs/`.
+
 ## 0.0.19 (2026-08-22)
 
 ### Feat
