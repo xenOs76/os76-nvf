@@ -2,7 +2,8 @@
   pkgs,
   lib,
   ...
-}: {
+}:
+{
   conform-nvim = {
     enable = true;
     setupOpts = {
@@ -47,14 +48,14 @@
       };
 
       formatters_by_ft = {
-        lua = ["stylua"];
-        nix = ["nixfmt"];
-        sh = ["shfmt"];
-        json = ["fixjson"];
+        lua = [ "stylua" ];
+        nix = [ "nixfmt" ];
+        sh = [ "shfmt" ];
+        json = [ "fixjson" ];
         markdown = [
           "markdownlint-cli2"
         ];
-        nginx = ["nginxfmt"];
+        nginx = [ "nginxfmt" ];
         go = [
           "goimports"
           "gofumpt"

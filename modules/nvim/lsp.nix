@@ -2,15 +2,18 @@
   lib,
   config,
   ...
-}: {
+}:
+{
   enable = true;
   inlayHints.enable = true;
-  trouble = {enable = true;};
+  trouble = {
+    enable = true;
+  };
   lspconfig.enable = true;
   servers = {
     # TODO: systemd_ls
     "*" = {
-      root_markers = [".git"];
+      root_markers = [ ".git" ];
       capabilities = {
         textDocument = {
           semanticTokens = {
@@ -23,7 +26,7 @@
     # https://www.schemastore.org/
     # https://github.com/b0o/SchemaStore.nvim
     "yaml-language-server" = {
-      root_markers = [".git"];
+      root_markers = [ ".git" ];
       capabilities = {
         textDocument = {
           semanticTokens = {
@@ -32,7 +35,7 @@
         };
       };
       #cmd = ["${lib.getExe pkgs.yaml-language-server}" "--stdio"];
-      filetypes = ["yaml"];
+      filetypes = [ "yaml" ];
       settings = {
         redhat = {
           telemetry = {
@@ -55,12 +58,12 @@
         nixd = {
           enable = true;
           # cmd = lib.mkForce ["${pkgs.nixd}/bin/nixd"];
-          filetypes = ["nix"];
+          filetypes = [ "nix" ];
           rootMarkers = [
             "flake.nix"
             ".git"
           ];
-          settings = {};
+          settings = { };
         };
       };
     };

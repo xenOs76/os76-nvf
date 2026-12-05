@@ -2,9 +2,7 @@
   description = "NVF-based Neovim with minimal + IDE profiles";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
-
-    nixpkgsUnstable.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
 
     flake-utils.url = "github:numtide/flake-utils";
 
@@ -14,8 +12,8 @@
     # };
 
     nvf = {
-      #url = "github:NotAShelf/nvf/v0.8";
-      url = "github:NotAShelf/nvf/07d5eb208b8f16306b10342b634da7e07e926fa5"; # 2026-07-24
+      #url = "github:NotAShelf/nvf/v26.12";
+      url = "github:NotAShelf/nvf/36c2bc3995208871b1e631a82ab078770c6d6ee1"; # 2026-11-28 (main, pre-v26.12)
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -39,22 +37,19 @@
     ];
   };
 
-  outputs = {
-    # self,
-    nixpkgs,
-    nixpkgsUnstable,
-    flake-utils,
-    # home-manager,
-    nvf,
-    ...
-  } @ inputs:
+  outputs =
+    {
+      # self,
+      nixpkgs,
+      flake-utils,
+      # home-manager,
+      nvf,
+      ...
+    }@inputs:
     flake-utils.lib.eachDefaultSystem (
-      system: let
+      system:
+      let
         pkgs = import nixpkgs {
-          inherit system;
-        };
-
-        pkgsUnstable = import nixpkgsUnstable {
           inherit system;
         };
 
@@ -80,15 +75,15 @@
           inherit pkgs;
           modules = [
             ./modules/nvim/default.nix
-            {inherit os76NvfCfg;}
+            { inherit os76NvfCfg; }
             ./modules/nvim/ide/default.nix
           ];
           extraSpecialArgs = {
             inherit gitlineage-repo;
-            inherit pkgsUnstable;
           };
         };
-      in {
+      in
+      {
         exportedInputs = inputs;
 
         packages = {

@@ -7,13 +7,13 @@
     enable = true;
     format = {
       enable = true;
-      type = ["nixfmt"];
+      type = [ "nixfmt" ];
     };
     treesitter.enable = true;
     extraDiagnostics.enable = true;
     lsp = {
       enable = true;
-      servers = ["nixd"];
+      servers = [ "nixd" ];
     };
   };
 
@@ -32,12 +32,16 @@
       markview-nvim = {
         enable = true;
         setupOpts = {
-          preview = {enable = false;};
+          preview = {
+            enable = false;
+          };
         };
       };
 
       # https://github.com/MeanderingProgrammer/render-markdown.nvim
-      render-markdown-nvim = {enable = false;};
+      render-markdown-nvim = {
+        enable = false;
+      };
     };
     format.enable = true;
     treesitter.enable = true;

@@ -2,12 +2,14 @@
   pkgs,
   gitlineage-repo,
   ...
-}: let
+}:
+let
   gitlineage-from-source = pkgs.vimUtils.buildVimPlugin {
     name = "gitlineage-nvim";
     src = gitlineage-repo;
   };
-in {
+in
+{
   # WARN pending issue: https://github.com/LionyxML/gitlineage.nvim/pull/2
   gitlineage = {
     package = gitlineage-from-source;

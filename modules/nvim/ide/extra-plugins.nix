@@ -1,4 +1,5 @@
-{pkgs, ...}: {
+{ pkgs, ... }:
+{
   # https://github.com/buoto/gotests-vim
   # https://github.com/cweill/gotests
   gotests-vim = {

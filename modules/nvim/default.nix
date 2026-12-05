@@ -4,7 +4,8 @@
   config,
   gitlineage-repo,
   ...
-}: {
+}:
+{
   options = {
     os76NvfCfg = {
       terraformAutoformat = lib.mkOption {
@@ -22,93 +23,127 @@
       };
 
       yamlExtraSchemas = lib.mkOption {
-        type = lib.types.listOf (lib.types.submodule {
-          options = {
-            name = lib.mkOption {type = lib.types.str;};
-            description = lib.mkOption {type = lib.types.str;};
-            url = lib.mkOption {type = lib.types.str;};
-            fileMatch = lib.mkOption {type = lib.types.either lib.types.str (lib.types.listOf lib.types.str);};
-          };
-        });
+        type = lib.types.listOf (
+          lib.types.submodule {
+            options = {
+              name = lib.mkOption { type = lib.types.str; };
+              description = lib.mkOption { type = lib.types.str; };
+              url = lib.mkOption { type = lib.types.str; };
+              fileMatch = lib.mkOption {
+                type = lib.types.either lib.types.str (lib.types.listOf lib.types.str);
+              };
+            };
+          }
+        );
         description = "List of extra JSON schemas for YAML validation";
         default = [
           {
             name = "Ansible-lint";
             description = "Ansible-lint JSON schema";
             url = "https://raw.githubusercontent.com/ansible/ansible-lint/main/src/ansiblelint/schemas/inventory.json";
-            fileMatch = ["./inventory/*.yaml" "hosts.yml"];
+            fileMatch = [
+              "./inventory/*.yaml"
+              "hosts.yml"
+            ];
           }
           {
             name = "https-wrench";
             description = "HTTPS-Wrench JSON schema";
             url = "https://raw.githubusercontent.com/xenOs76/https-wrench/refs/heads/main/https-wrench.schema.json";
-            fileMatch = ["https-wrench*.yaml" "https-wrench*.yml"];
+            fileMatch = [
+              "https-wrench*.yaml"
+              "https-wrench*.yml"
+            ];
           }
           {
             name = "Github Workflow";
             description = "Github Workflow JSON schema";
             url = "https://www.schemastore.org/github-workflow.json";
-            fileMatch = ["**/.github/workflows/*.yml" "**/.github/workflows/*.yaml" "**/.gitea/workflows/*.yml" "**/.gitea/workflows/*.yaml"];
+            fileMatch = [
+              "**/.github/workflows/*.yml"
+              "**/.github/workflows/*.yaml"
+              "**/.gitea/workflows/*.yml"
+              "**/.gitea/workflows/*.yaml"
+            ];
           }
           {
             name = "Istio Telemetry";
             description = "Istio Telemetry JSON schema";
             url = "https://raw.githubusercontent.com/datreeio/CRDs-catalog/refs/heads/main/telemetry.istio.io/telemetry_v1.json";
-            fileMatch = ["*istio-telemetry.yaml" "istio-telemetry*.yaml"];
+            fileMatch = [
+              "*istio-telemetry.yaml"
+              "istio-telemetry*.yaml"
+            ];
           }
           {
             name = "Istio Gateway";
             description = "Istio Gateway JSON schema";
             url = "https://raw.githubusercontent.com/datreeio/CRDs-catalog/refs/heads/main/networking.istio.io/gateway_v1.json";
-            fileMatch = ["*istio-gateway.yaml" "istio-gateway*.yaml"];
+            fileMatch = [
+              "*istio-gateway.yaml"
+              "istio-gateway*.yaml"
+            ];
           }
           {
             name = "Istio VirtualService";
             description = "Istio VirtualService JSON schema";
             url = "https://raw.githubusercontent.com/datreeio/CRDs-catalog/refs/heads/main/networking.istio.io/virtualservice_v1.json";
-            fileMatch = ["*istio-virtualservice.yaml" "*virtualService.yaml" "*virtualservice.yaml"];
+            fileMatch = [
+              "*istio-virtualservice.yaml"
+              "*virtualService.yaml"
+              "*virtualservice.yaml"
+            ];
           }
           {
             name = "Istio EnvoyFilter";
             description = "Istio EnvoyFilter JSON schema";
             url = "https://raw.githubusercontent.com/datreeio/CRDs-catalog/refs/heads/main/networking.istio.io/envoyfilter_v1alpha3.json";
-            fileMatch = ["*istio-envoyfilter.yaml" "envoyfilter-*.yaml"];
+            fileMatch = [
+              "*istio-envoyfilter.yaml"
+              "envoyfilter-*.yaml"
+            ];
           }
           {
             name = "Prometheus ScrapeConfig";
             description = "Prometheus ScrapeConfig JSON schema";
             url = "https://raw.githubusercontent.com/datreeio/CRDs-catalog/refs/heads/main/monitoring.coreos.com/scrapeconfig_v1alpha1.json";
-            fileMatch = ["*scrapeconfig.yaml" "ScrapeConfig*.yaml"];
+            fileMatch = [
+              "*scrapeconfig.yaml"
+              "ScrapeConfig*.yaml"
+            ];
           }
           {
             name = "Prometheus Rule";
             description = "Prometheus Rule JSON schema";
             url = "https://raw.githubusercontent.com/datreeio/CRDs-catalog/refs/heads/main/monitoring.coreos.com/prometheusrule_v1.json";
-            fileMatch = ["*prometheusrule.yaml" "os76-prometheus-resources/templates/*rules.yaml"];
+            fileMatch = [
+              "*prometheusrule.yaml"
+              "os76-prometheus-resources/templates/*rules.yaml"
+            ];
           }
           {
             name = "Kyverno ValidatingPolicy";
             description = "Kyverno ValidatingPolicy JSON schema";
             url = "https://raw.githubusercontent.com/xenOs76/os76-nvf/refs/heads/main/files/CRDs-schemas/kyverno/policies.kyverno.io/validatingpolicy_v1.json";
-            fileMatch = ["*kyverno-validatingpolicy.yaml"];
+            fileMatch = [ "*kyverno-validatingpolicy.yaml" ];
           }
           {
             name = "Argo WorkflowTemplate";
             description = "Argo WorkflowTemplate JSON schema";
             url = "https://raw.githubusercontent.com/datreeio/CRDs-catalog/refs/heads/main/argoproj.io/workflowtemplate_v1alpha1.json";
-            fileMatch = ["*argo-workflowtemplate.yaml"];
+            fileMatch = [ "*argo-workflowtemplate.yaml" ];
           }
           {
             name = "Argo ApplicationSet";
             description = "Argo ApplicationSet JSON schema";
             url = "https://raw.githubusercontent.com/datreeio/CRDs-catalog/refs/heads/main/argoproj.io/applicationset_v1alpha1.json";
-            fileMatch = ["*argo-applicationset.yaml"];
+            fileMatch = [ "*argo-applicationset.yaml" ];
           }
           {
             name = "Argo Application";
             description = "Argo Application JSON schema";
             url = "https://raw.githubusercontent.com/datreeio/CRDs-catalog/refs/heads/main/argoproj.io/application_v1alpha1.json";
-            fileMatch = ["*argo-application.yaml"];
+            fileMatch = [ "*argo-application.yaml" ];
           }
         ];
       };
@@ -116,24 +151,24 @@
       yamlSchemastoreSchemas = lib.mkOption {
         type = lib.types.str;
         description = "Lua expression that returns the YAML schemas table used by the language server via the Schemastore plugin";
-        default = let
-          extraItems =
-            map (s: ''
+        default =
+          let
+            extraItems = map (s: ''
               {
-                description = ${lib.generators.toLua {} s.description},
-                fileMatch = ${lib.generators.toLua {} s.fileMatch},
-                name = ${lib.generators.toLua {} s.name},
-                url = ${lib.generators.toLua {} s.url},
+                description = ${lib.generators.toLua { } s.description},
+                fileMatch = ${lib.generators.toLua { } s.fileMatch},
+                name = ${lib.generators.toLua { } s.name},
+                url = ${lib.generators.toLua { } s.url},
               },
-            '')
-            config.os76NvfCfg.yamlExtraSchemas;
-        in ''
-          require("schemastore").yaml.schemas({
-            extra = {
-              ${lib.concatStringsSep "\n" extraItems}
-            },
-          })
-        '';
+            '') config.os76NvfCfg.yamlExtraSchemas;
+          in
+          ''
+            require("schemastore").yaml.schemas({
+              extra = {
+                ${lib.concatStringsSep "\n" extraItems}
+              },
+            })
+          '';
       };
     };
   };
@@ -152,7 +187,7 @@
       theme = {
         enable = true;
         name = "catppuccin";
-        style = "frappe";
+        style = "macchiato";
       };
 
       luaConfigPre = ''
@@ -189,6 +224,7 @@
         -- vim.api.nvim_set_hl(0, 'WinSeparator', { fg = '#40a02b'})
         -- or
         require("catppuccin").setup {
+            auto_integrations = false,
             custom_highlights = function(colors)
                 return {
                     WinSeparator = { fg = colors.mauve },
@@ -214,8 +250,11 @@
         {
           desc = "Enable Neovim diagnostics virtual_text for shell files";
           enable = true;
-          event = ["BufEnter" "BufWinEnter"];
-          pattern = ["*.sh"];
+          event = [
+            "BufEnter"
+            "BufWinEnter"
+          ];
+          pattern = [ "*.sh" ];
           callback = lib.generators.mkLuaInline ''
             function()
               vim.diagnostic.config({ virtual_text = true })
@@ -225,8 +264,8 @@
         {
           desc = "Disable Neovim diagnostics virtual_text when leaving shell files";
           enable = true;
-          event = ["BufLeave"];
-          pattern = ["*.sh"];
+          event = [ "BufLeave" ];
+          pattern = [ "*.sh" ];
           callback = lib.generators.mkLuaInline ''
             function()
               vim.diagnostic.config({ virtual_text = false })
@@ -242,7 +281,10 @@
       keymaps = import ./keymaps.nix;
       binds.whichKey.enable = true;
 
-      statusline.lualine.enable = true;
+      statusline.lualine = {
+        enable = true;
+        integrations.breadcrumbs.navbuddy.enable = true;
+      };
       tabline.nvimBufferline.enable = true;
       autopairs.nvim-autopairs.enable = true;
 
@@ -262,10 +304,10 @@
           enable = true;
           setupOpts = {
             mappings = {
-              add = "sa"; #-- Add surrounding in Normal and Visual modes
+              add = "sa"; # -- Add surrounding in Normal and Visual modes
               delete = "sd"; # -- Delete surrounding
               find = "sf"; # -- Find surrounding (to the right)
-              find_left = "sF"; #  -- Find surrounding (to the left)
+              find_left = "sF"; # -- Find surrounding (to the left)
               highlight = "sh"; # -- Highlight surrounding
               replace = "sr"; # -- Replace surrounding
 
@@ -312,13 +354,19 @@
           enable = true;
           # https://github.com/mfussenegger/nvim-lint?tab=readme-ov-file#available-linters
           linters_by_ft = {
-            yaml = ["yamllint"];
+            yaml = [ "yamllint" ];
             # tofu-ls validateOnSave is stubbed upstream; tofu_validate fills the gap.
-            terraform = ["tflint" "tofu_validate"];
-            terraform-vars = ["tofu_validate"];
-            opentofu = ["tflint" "tofu_validate"];
-            sh = ["shellcheck"];
-            go = ["golangcilint"];
+            terraform = [
+              "tflint"
+              "tofu_validate"
+            ];
+            terraform-vars = [ "tofu_validate" ];
+            opentofu = [
+              "tflint"
+              "tofu_validate"
+            ];
+            sh = [ "shellcheck" ];
+            go = [ "golangcilint" ];
           };
           linters = {
             golangcilint = {
@@ -327,7 +375,10 @@
             # Stock nvim-lint uses --recursive (full-repo fan-out). Lint one module only.
             tflint = {
               cmd = lib.getExe pkgs.tflint;
-              args = ["--format=json" "--no-parallel-runners"];
+              args = [
+                "--format=json"
+                "--no-parallel-runners"
+              ];
               parser = lib.generators.mkLuaInline ''
                 function(output, bufnr, linter_cwd)
                   local severity_map = {
@@ -371,7 +422,10 @@
             # (prefixed with filename), matching CLI `tofu validate` visibility.
             tofu_validate = {
               cmd = lib.getExe pkgs.opentofu;
-              args = ["validate" "-json"];
+              args = [
+                "validate"
+                "-json"
+              ];
               append_fname = false;
               stdin = false;
               stream = "stdout";
@@ -524,20 +578,13 @@
         context.enable = true;
 
         # https://github.com/nvim-treesitter/nvim-treesitter-textobjects
-        textobjects = {enable = true;};
+        textobjects = {
+          enable = true;
+        };
 
         # Prefer Neovim 0.12 built-in incremental selection: Visual `an` / `in`
         # (treesitter nodes; also LSP selectionRange where the server supports it).
-        # Do not re-enable nvim-treesitter incrementalSelection mappings.
         # https://neovim.io/doc/user/news-0.12.html
-        mappings = {
-          # incrementalSelection = {
-          #   init = "<Enter>";
-          #   decrementByNode = "<Backspace>";
-          #   incrementByNode = "<Enter>";
-          #   incrementByScope = "grc";
-          # };
-        };
 
         # https://github.com/tree-sitter/tree-sitter/wiki/List-of-parsers
         grammars = with pkgs.vimPlugins.nvim-treesitter.builtGrammars; [

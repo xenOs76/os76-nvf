@@ -7,14 +7,17 @@
   }
   {
     key = "<leader>l";
-    mode = ["n" "x"];
+    mode = [
+      "n"
+      "x"
+    ];
     silent = true;
     action = "<cmd>cnext<CR>";
   }
 
   {
     key = "<leader>nb";
-    mode = ["n"];
+    mode = [ "n" ];
     silent = true;
     action = "<cmd>Navbuddy<CR>";
     desc = "[N]av[B]uddy";
@@ -22,7 +25,7 @@
 
   {
     key = "<leader>na";
-    mode = ["n"];
+    mode = [ "n" ];
     silent = true;
     action = "<cmd>AerialToggle!<CR>";
     desc = "[n]avigation - [A]erial toggle";
@@ -171,7 +174,10 @@
   }
   {
     key = "<leader>he";
-    mode = ["n" "v"];
+    mode = [
+      "n"
+      "v"
+    ];
     action = ":lua vim.lsp.inlay_hint.enable(true)<CR>";
     silent = true;
     noremap = true;
@@ -180,7 +186,10 @@
 
   {
     key = "<leader>hd";
-    mode = ["n" "v"];
+    mode = [
+      "n"
+      "v"
+    ];
     action = ":lua vim.lsp.inlay_hint.enable(false)<CR>";
     silent = true;
     noremap = true;
@@ -198,7 +207,7 @@
 
   {
     key = "<leader>tb";
-    mode = ["n"];
+    mode = [ "n" ];
     action = ":lua require('nvim-biscuits').toggle_biscuits()<CR>";
     silent = true;
     noremap = true;
@@ -207,7 +216,7 @@
 
   {
     key = "<leader>td";
-    mode = ["n"];
+    mode = [ "n" ];
     action = "<CMD>TinyInlineDiag toggle<CR>";
     silent = true;
     noremap = true;
@@ -216,7 +225,7 @@
 
   {
     key = "<leader>mp";
-    mode = ["n"];
+    mode = [ "n" ];
     action = "<CMD>Markview splitToggle<CR>";
     silent = true;
     noremap = true;
@@ -225,7 +234,7 @@
 
   {
     key = "<leader>fb";
-    mode = ["n"];
+    mode = [ "n" ];
     action = ":lua vim.lsp.buf.format({ async = true })<CR>";
     silent = true;
     noremap = true;
